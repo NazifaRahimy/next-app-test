@@ -33,7 +33,7 @@ export default function PostClient({ posts }: { posts: PostT[] }) {
                 className="border px-2 py-1 rounded-md dark:bg-black dark:text-white">
                     <option value="all">All Users</option>
                     {[...new Set(allPosts.map((p) => p.userId))].map((id) => (
-                        <option key={id} value={id}> User {id}</option>
+                        <option key={`user-${id}`} value={id}> User {id}</option>
                     ))}
                 </select>
             </div>
