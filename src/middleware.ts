@@ -9,9 +9,9 @@ export function middleware(request: NextRequest) {
 
   // اگر توکن نداشت → ریدایرکت
   if (!token) {
-    // return NextResponse.redirect(
-    //   new URL("/register", request.url)
-    // );
+    return NextResponse.redirect(
+      new URL("/login", request.url)
+    );
   }
 
   // اگر توکن داشت → اجازه بده ادامه بدهد
