@@ -89,7 +89,7 @@ model User {
 
   accounts      Account[]
   sessions      Session[]
-  posts         Post[]
+  // posts         Post[]
 }
 
 model Account {
@@ -129,11 +129,10 @@ model VerificationToken {
 }
 
 model Post {
-  id        Int      @id @default(autoincrement())
-  title     String
-  body      String
-  authorId  String?
-  author    User?    @relation(fields: [authorId], references: [id])
+  id     Int    @id @default(autoincrement())
+  userId Int
+  title  String
+  body   String
 }
 model Contact {
   id        Int     @id @default(autoincrement())
